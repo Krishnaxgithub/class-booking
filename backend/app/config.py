@@ -6,6 +6,10 @@ class Settings(BaseSettings):
     database_url: str
     jwt_secret: str
     studio_timezone: str = "Asia/Kolkata"
+    frontend_origin: str = "http://localhost:5173"
+    cookie_secure: bool = False
+    cookie_samesite: str = "lax"
+    token_hours: int = 12
 
 
 settings = Settings()
