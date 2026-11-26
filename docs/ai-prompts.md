@@ -13,3 +13,14 @@ FastAPI + React + Postgres plan, schema, and setup commands.
 ### What I corrected
 - Setup commands assumed `~/Downloads` held my doc stubs; it didn't, so I created them directly.
 - I already had Postgres 14 linked, which shadowed Postgres 16 and needed a PATH fix.
+
+## Auth and seed data
+
+### Prompt
+Asked for a seed script with a staff user and two instructors, plus curl tests for login.
+
+### What I got
+Demo users with `@studio.test` emails.
+
+### What I corrected
+Login returned a 422 because email-validator treats `.test` as a reserved special-use domain. I changed the demo emails to `@pulsestudio.com`, deleted the three seeded users and reseeded. Lesson: validate seed data through the real API validation path early.
