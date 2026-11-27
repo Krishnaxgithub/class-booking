@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import alerts, auth, bookings, classes, exports, members, schedule, sessions
+from app.routers import alerts, auth, bookings, classes, dashboard, exports, members, schedule, sessions
 
 app = FastAPI(title="Class Booking API")
 
@@ -22,6 +22,7 @@ app.include_router(bookings.router)
 app.include_router(schedule.router)
 app.include_router(exports.router)
 app.include_router(alerts.router)
+app.include_router(dashboard.router)
 
 
 @app.get("/health")
