@@ -1,66 +1,29 @@
-import { useState } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './auth'
-
-function LoginScreen() {
-  const { login } = useAuth()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-
-  async function submit(e: React.SyntheticEvent) {
-    e.preventDefault()
-    setBusy(true)
-    setError('')
-    try {
-      await login(email, password)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed')
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const field =
-    'w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm outline-none focus:border-accent'
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#2a140c] via-ink to-surface p-6">
-      <form onSubmit={submit} className="w-full max-w-sm rounded-3xl bg-card p-8">
-        <p className="text-xs font-bold text-accent">Pulse Studio</p>
-        <h1 className="mt-2 font-display text-3xl font-extrabold uppercase leading-tight">
-          Sign <span className="text-accent">in</span>
-        </h1>
-        <input className={field + ' mt-6'} placeholder="Email" value={email}
-          onChange={(e) => setEmail(e.target.value)} />
-        <input className={field + ' mt-3'} type="password" placeholder="Password" value={password}
-          onChange={(e) => setPassword(e.target.value)} />
-        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
-        <button disabled={busy}
-          className="mt-6 w-full rounded-full bg-accent py-3 text-sm font-semibold disabled:opacity-50">
-          {busy ? 'Signing in…' : 'Sign in'}
-        </button>
-      </form>
-    </div>
-  )
-}
+import Layout from './components/Layout'
+import Login from './pages/Login'
+import Dashboard from './pages/Dashboard'
+import Alerts from './pages/Alerts'
+import Placeholder from './pages/Placeholder'
 
 export default function App() {
-  const { user, loading, logout } = useAuth()
+  const { user, loading } = useAuth()
   if (loading) return <div className="p-8 text-muted">Loading…</div>
-  if (!user) return <LoginScreen />
+  if (!user) return <Login />
+
+  const staff = user.role === 'staff'
+  const home = staff ? '/dashboard' : '/sessions'
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#2a140c] via-ink to-surface p-8">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between rounded-full bg-white/5 px-6 py-3">
-        <span className="font-display text-lg font-extrabold"><span className="text-accent">⚡</span>PULSE</span>
-        <button onClick={logout} className="rounded-full border border-line px-5 py-2 text-sm">Sign out</button>
-      </nav>
-      <main className="mx-auto mt-20 max-w-5xl">
-        <p className="text-xs font-bold text-accent">{user.role}</p>
-        <h1 className="mt-3 font-display text-5xl font-extrabold uppercase">
-          Hi, <span className="text-accent">{user.name}</span>
-        </h1>
-      </main>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        {staff && <Route path="/dashboard" element={<Dashboard />} />}
+        {staff && <Route path="/alerts" element={<Alerts />} />}
+        {staff && <Route path="/classes" element={<Placeholder title="Classes" />} />}
+        <Route path="/sessions" element={<Placeholder title="Sessions" />} />
+        <Route path="/bookings" element={<Placeholder title="Bookings" />} />
+        <Route path="*" element={<Navigate to={home} replace />} />
+      </Route>
+    </Routes>
   )
 }
