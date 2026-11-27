@@ -126,9 +126,10 @@ def run(reset):
             for m in pool[:n]:
                 if not past and rng.random() < 0.12:
                     created = now - timedelta(minutes=rng.randint(41, 200))   # "today" bookings
+                elif past:
+                    created = s.starts_at - timedelta(days=rng.uniform(0.3, 5))
                 else:
-                    created = min(s.starts_at - timedelta(days=rng.uniform(0.3, 5)),
-                                  now - timedelta(minutes=40))
+                    created = now - timedelta(hours=rng.uniform(6, 120))
                 picks.append((created, m))
             picks.sort(key=lambda p: p[0])
 
