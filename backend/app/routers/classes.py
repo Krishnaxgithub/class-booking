@@ -20,9 +20,22 @@ class ClassIn(BaseModel):
     default_capacity: int = Field(gt=0, le=500)
 
 
-class ClassOut(ClassIn):
+class ClassUpdate(BaseModel):
+    title: str | None = Field(default=None, min_length=1, max_length=200)
+    description: str | None = None
+    discipline: str | None = Field(default=None, min_length=1, max_length=80)
+    default_duration_min: int | None = Field(default=None, gt=0, le=600)
+    default_capacity: int | None = Field(default=None, gt=0, le=500)
+
+
+class ClassOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
+    title: str
+    description: str
+    discipline: str
+    default_duration_min: int
+    default_capacity: int
     archived_at: datetime | None
 
 
@@ -58,12 +71,16 @@ def get_class(class_id: int, db: Session = Depends(get_db), _: User = Depends(re
     return _get_or_404(db, class_id)
 
 
-@router.put("/{class_id}", response_model=ClassOut)
-def update_class(class_id: int, body: ClassIn, db: Session = Depends(get_db),
-                 _: User = Depends(require_staff)):
+@router.patch("/{class_id}", response_model=ClassOut)
+def update_class(
+    class_id: int,
+    body: ClassUpdate,
+    db: Session = Depends(get_db),
+    _: User = Depends(require_staff),
+):
     obj = _get_or_404(db, class_id)
-    for k, v in body.model_dump().items():
-        setattr(obj, k, v)
+    for key, value in body.model_dump(exclude_none=True).items():
+        setattr(obj, key, value)
     db.commit()
     return obj
 
@@ -72,7 +89,7 @@ def update_class(class_id: int, body: ClassIn, db: Session = Depends(get_db),
 def archive_class(class_id: int, db: Session = Depends(get_db), _: User = Depends(require_staff)):
     obj = _get_or_404(db, class_id)
     if obj.archived_at is not None:
-        raise HTTPException(409, "Class is already archived")
+        raise HTTPException(409, "This class is already archived")
     obj.archived_at = datetime.now(timezone.utc)
     db.commit()
     return obj
@@ -82,7 +99,7 @@ def archive_class(class_id: int, db: Session = Depends(get_db), _: User = Depend
 def restore_class(class_id: int, db: Session = Depends(get_db), _: User = Depends(require_staff)):
     obj = _get_or_404(db, class_id)
     if obj.archived_at is None:
-        raise HTTPException(409, "Class is not archived")
+        raise HTTPException(409, "This class is not archived")
     obj.archived_at = None
     db.commit()
     return obj
