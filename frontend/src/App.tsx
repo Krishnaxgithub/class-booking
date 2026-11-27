@@ -1,29 +1,22 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
-import { useAuth } from './auth'
-import Layout from './components/Layout'
-import Login from './pages/Login'
-import Dashboard from './pages/Dashboard'
-import Alerts from './pages/Alerts'
-import Placeholder from './pages/Placeholder'
+import { Navigate, Route, Routes } from "react-router-dom";
+import type { ReactNode } from "react";
+import { useAuth } from "@/auth";
+import Landing from "@/pages/Landing";
+import AppHome from "@/pages/AppHome";
+
+function Protected({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="grid min-h-screen place-items-center text-volt">Loading…</div>;
+  if (!user) return <Navigate to="/" replace />;
+  return <>{children}</>;
+}
 
 export default function App() {
-  const { user, loading } = useAuth()
-  if (loading) return <div className="p-8 text-muted">Loading…</div>
-  if (!user) return <Login />
-
-  const staff = user.role === 'staff'
-  const home = staff ? '/dashboard' : '/sessions'
-
   return (
     <Routes>
-      <Route element={<Layout />}>
-        {staff && <Route path="/dashboard" element={<Dashboard />} />}
-        {staff && <Route path="/alerts" element={<Alerts />} />}
-        {staff && <Route path="/classes" element={<Placeholder title="Classes" />} />}
-        <Route path="/sessions" element={<Placeholder title="Sessions" />} />
-        <Route path="/bookings" element={<Placeholder title="Bookings" />} />
-        <Route path="*" element={<Navigate to={home} replace />} />
-      </Route>
+      <Route path="/" element={<Landing />} />
+      <Route path="/app/*" element={<Protected><AppHome /></Protected>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
-  )
+  );
 }
