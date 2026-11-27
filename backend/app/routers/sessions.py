@@ -130,3 +130,40 @@ def delete_session(session_id: int, db: Session = Depends(get_db), _: User = Dep
         raise HTTPException(409, "Session has bookings; booking history is immutable, so it cannot be deleted")
     db.delete(s)
     db.commit()
+
+
+@router.post("/{session_id}/co-instructors/{instructor_id}", status_code=201)
+def add_co_instructor(session_id: int, instructor_id: int, db: Session = Depends(get_db),
+                      _: User = Depends(require_staff)):
+    s = db.get(ClassSession, session_id)
+    if not s:
+        raise HTTPException(404, "Session not found")
+    inst = db.get(User, instructor_id)
+    if not inst or inst.role != Role.instructor:
+        raise HTTPException(422, "Co-instructor must be a user with the instructor role")
+    if instructor_id == s.primary_instructor_id:
+        raise HTTPException(409, "This instructor is already the primary instructor")
+    if instructor_id in {u.id for u in s.co_instructors}:
+        raise HTTPException(409, "This instructor is already a co-instructor")
+    clashes = find_conflicts(db, s.starts_at, s.duration_min, s.room_id, [instructor_id],
+                             exclude_id=s.id)
+    clashes = [c for c in clashes if not c.startswith("Room ")]
+    if clashes:
+        raise HTTPException(409, "; ".join(clashes))
+    s.co_instructors.append(inst)
+    db.commit()
+    return serialize(s)
+
+
+@router.delete("/{session_id}/co-instructors/{instructor_id}")
+def remove_co_instructor(session_id: int, instructor_id: int, db: Session = Depends(get_db),
+                         _: User = Depends(require_staff)):
+    s = db.get(ClassSession, session_id)
+    if not s:
+        raise HTTPException(404, "Session not found")
+    match = [u for u in s.co_instructors if u.id == instructor_id]
+    if not match:
+        raise HTTPException(404, "This instructor is not a co-instructor on this session")
+    s.co_instructors.remove(match[0])
+    db.commit()
+    return serialize(s)

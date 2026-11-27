@@ -1,14 +1,15 @@
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app import booking_service as svc
 from app.db import get_db
 from app.deps import require_any, require_staff
-from app.models import Booking, BookingEvent, BookingStatus, EventType, User
+from app.models import (Booking, BookingEvent, BookingStatus, ClassSession, EventType,
+                        Member, Role, SessionInstructor, User)
 
 router = APIRouter(prefix="/bookings", tags=["bookings"])
 
@@ -45,6 +46,55 @@ def _load(db: Session, booking_id: int, user: User) -> Booking:
     if not svc.can_access(user, b.session):
         raise HTTPException(403, "This booking is not on one of your sessions")
     return b
+
+
+SORTS = {
+    "created_at": Booking.created_at,
+    "member_name": Member.name,
+    "status": Booking.status,
+    "session_start": ClassSession.starts_at,
+}
+
+
+@router.get("")
+def search_bookings(
+    q: str | None = None,
+    class_id: int | None = None,
+    session_id: int | None = None,
+    status: BookingStatus | None = None,
+    sort: str = "created_at",
+    order: Literal["asc", "desc"] = "desc",
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    user: User = Depends(require_any),
+):
+    if sort not in SORTS:
+        raise HTTPException(422, f"sort must be one of: {', '.join(SORTS)}")
+    base = (select(Booking).join(Member, Booking.member_id == Member.id)
+            .join(ClassSession, Booking.session_id == ClassSession.id))
+    if user.role == Role.instructor:
+        mine = select(SessionInstructor.session_id).where(SessionInstructor.instructor_id == user.id)
+        base = base.where(or_(ClassSession.primary_instructor_id == user.id,
+                              ClassSession.id.in_(mine)))
+    if q:
+        like = f"%{q.strip()}%"
+        base = base.where(or_(Member.name.ilike(like), Member.email.ilike(like)))
+    if class_id:
+        base = base.where(ClassSession.class_id == class_id)
+    if session_id:
+        base = base.where(Booking.session_id == session_id)
+    if status:
+        base = base.where(Booking.status == status)
+
+    total = db.scalar(select(func.count()).select_from(base.subquery())) or 0
+    col = SORTS[sort]
+    col = col.asc() if order == "asc" else col.desc()
+    rows = db.scalars(base.order_by(col, Booking.id.desc())
+                      .limit(page_size).offset((page - 1) * page_size)).all()
+    return {"total": total, "page": page, "page_size": page_size,
+            "items": [serialize(b) | {"class_title": b.session.studio_class.title,
+                                      "session_starts_at": b.session.starts_at} for b in rows]}
 
 
 @router.post("", status_code=201)
