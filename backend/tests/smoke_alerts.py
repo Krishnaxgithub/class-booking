@@ -1,3 +1,4 @@
+from tests.helpers import CLASS_ID, INSTR_A, INSTR_B, ROOM_A, ROOM_B
 import sys
 import uuid
 from datetime import date, timedelta

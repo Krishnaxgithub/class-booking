@@ -1,3 +1,4 @@
+from tests.helpers import CLASS_ID, INSTR_A, INSTR_B, ROOM_A, ROOM_B
 import random
 import sys
 import uuid
@@ -36,8 +37,8 @@ def make_session(capacity):
     for _ in range(15):
         d = datetime.now() + timedelta(days=random.randint(20, 600))
         start = d.replace(hour=random.randint(6, 20), minute=0, second=0, microsecond=0)
-        r = staff.post("/sessions", json={"class_id": 2, "starts_at": start.isoformat(),
-                                          "room_id": 4, "primary_instructor_id": 6,
+        r = staff.post("/sessions", json={"class_id": CLASS_ID, "starts_at": start.isoformat(),
+                                          "room_id": ROOM_A, "primary_instructor_id": INSTR_A,
                                           "capacity": capacity})
         if r.status_code == 201:
             return r.json()

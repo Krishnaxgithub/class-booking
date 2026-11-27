@@ -1,3 +1,4 @@
+from tests.helpers import CLASS_ID, INSTR_A, INSTR_B, ROOM_A, ROOM_B
 import csv
 import io
 import random
@@ -31,7 +32,7 @@ d0 = date.today() + timedelta(days=random.randint(900, 3000))
 d0 += timedelta(days=(7 - d0.weekday()) % 7)   # next Monday
 d1 = d0 + timedelta(days=13)                    # two weeks: 2 Mondays + 2 Wednesdays
 hour = f"{random.randint(5, 22):02d}:00"
-payload = {"class_id": 2, "primary_instructor_id": 6, "room_id": 4, "start_time": hour,
+payload = {"class_id": CLASS_ID, "primary_instructor_id": INSTR_A, "room_id": ROOM_A, "start_time": hour,
            "weekdays": [0, 2], "start_date": d0.isoformat(), "end_date": d1.isoformat()}
 
 print("--- generator")
@@ -46,13 +47,13 @@ r = staff.post("/schedule/generate", json=payload).json()
 check("re-running skips all 4 as conflicts", r["created_count"] == 0 and r["skipped_count"] == 4, str(r))
 check("skip reasons are explained", all(s["reasons"] for s in r["skipped"]))
 
-r = staff.post("/schedule/generate", json=payload | {"room_id": 3}).json()
+r = staff.post("/schedule/generate", json=payload | {"room_id": ROOM_B}).json()
 check("same instructor, other room: skipped for instructor",
       r["skipped_count"] == 4 and "Asha Rao" in r["skipped"][0]["reasons"][0], str(r)[:300])
-r = staff.post("/schedule/generate", json=payload | {"primary_instructor_id": 7}).json()
+r = staff.post("/schedule/generate", json=payload | {"primary_instructor_id": INSTR_B}).json()
 check("other instructor, same room: skipped for room",
       r["skipped_count"] == 4 and "Room " in r["skipped"][0]["reasons"][0], str(r)[:300])
-r = staff.post("/schedule/generate", json=payload | {"primary_instructor_id": 7, "room_id": 3}).json()
+r = staff.post("/schedule/generate", json=payload | {"primary_instructor_id": INSTR_B, "room_id": ROOM_B}).json()
 check("no clash with different room and instructor: all created", r["created_count"] == 4, str(r)[:300])
 
 past = (date.today() - timedelta(days=1)).isoformat()

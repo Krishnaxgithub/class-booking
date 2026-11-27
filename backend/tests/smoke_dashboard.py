@@ -1,3 +1,4 @@
+from tests.helpers import CLASS_ID, INSTR_A, INSTR_B, ROOM_A, ROOM_B
 import random
 import sys
 import uuid
@@ -41,8 +42,8 @@ r = None
 for _ in range(20):
     start = (datetime.now() + timedelta(days=random.randint(1200, 4000))).replace(
         hour=random.randint(5, 22), minute=0, second=0, microsecond=0)
-    r = staff.post("/sessions", json={"class_id": 2, "starts_at": start.isoformat(), "room_id": 4,
-                                      "primary_instructor_id": 6, "capacity": 2})
+    r = staff.post("/sessions", json={"class_id": CLASS_ID, "starts_at": start.isoformat(), "room_id": ROOM_A,
+                                      "primary_instructor_id": INSTR_A, "capacity": 2})
     if r.status_code == 201:
         break
 s = r.json()

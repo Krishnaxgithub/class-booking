@@ -1,3 +1,4 @@
+from tests.helpers import STAFF_ID, CLASS_ID, INSTR_A, INSTR_B, ROOM_A, ROOM_B
 import random
 import sys
 import uuid
@@ -31,7 +32,7 @@ def make_session(instructor_id, room_id):
     for _ in range(20):
         d = datetime.now() + timedelta(days=random.randint(20, 700))
         start = d.replace(hour=random.randint(6, 20), minute=0, second=0, microsecond=0)
-        r = staff.post("/sessions", json={"class_id": 2, "starts_at": start.isoformat(),
+        r = staff.post("/sessions", json={"class_id": CLASS_ID, "starts_at": start.isoformat(),
                                           "room_id": room_id, "primary_instructor_id": instructor_id,
                                           "capacity": 10})
         if r.status_code == 201:
@@ -40,32 +41,32 @@ def make_session(instructor_id, room_id):
 
 
 print("--- co-instructors")
-s = make_session(6, 4)
-r = staff.post(f"/sessions/{s['id']}/co-instructors/7")
+s = make_session(INSTR_A, ROOM_A)
+r = staff.post(f"/sessions/{s['id']}/co-instructors/{INSTR_B}")
 check("staff adds co-instructor", r.status_code == 201 and len(r.json()["co_instructors"]) == 1, r.text)
-r = staff.post(f"/sessions/{s['id']}/co-instructors/7")
+r = staff.post(f"/sessions/{s['id']}/co-instructors/{INSTR_B}")
 check("duplicate co-instructor rejected", r.status_code == 409, r.text)
-r = staff.post(f"/sessions/{s['id']}/co-instructors/6")
+r = staff.post(f"/sessions/{s['id']}/co-instructors/{INSTR_A}")
 check("primary cannot also be co-instructor", r.status_code == 409, r.text)
-r = asha.post(f"/sessions/{s['id']}/co-instructors/7")
+r = asha.post(f"/sessions/{s['id']}/co-instructors/{INSTR_B}")
 check("instructor cannot add co-instructors (403)", r.status_code == 403, r.text)
-r = staff.post(f"/sessions/{s['id']}/co-instructors/5")
+r = staff.post(f"/sessions/{s['id']}/co-instructors/{STAFF_ID}")
 check("staff user cannot be co-instructor (422)", r.status_code == 422, r.text)
 ids = [x["id"] for x in dev.get("/sessions").json()]
 check("co-instructor sees the session in the combined list", s["id"] in ids)
 check("co-instructor can open it", dev.get(f"/sessions/{s['id']}").status_code == 200)
-r = staff.post("/sessions", json={"class_id": 2, "starts_at": s["starts_at"], "room_id": 3,
-                                  "primary_instructor_id": 7})
+r = staff.post("/sessions", json={"class_id": CLASS_ID, "starts_at": s["starts_at"], "room_id": ROOM_B,
+                                  "primary_instructor_id": INSTR_B})
 check("co-instructor slot counts as a conflict (409)",
       r.status_code == 409 and "Dev Malhotra" in r.text, r.text)
-r = staff.delete(f"/sessions/{s['id']}/co-instructors/7")
+r = staff.delete(f"/sessions/{s['id']}/co-instructors/{INSTR_B}")
 check("staff removes co-instructor", r.status_code == 200 and r.json()["co_instructors"] == [], r.text)
 check("removed co-instructor no longer sees it",
       s["id"] not in [x["id"] for x in dev.get("/sessions").json()])
 
 print("--- search")
 tag = uuid.uuid4().hex[:6]
-s1, s2 = make_session(6, 4), make_session(7, 3)
+s1, s2 = make_session(INSTR_A, ROOM_A), make_session(INSTR_B, ROOM_B)
 people = []
 for i in range(5):
     r = staff.post("/members", json={"name": f"Zed{tag} {i}", "email": f"z{tag}{i}@pulsestudio.com",
