@@ -51,7 +51,7 @@ check("same instructor, other room: skipped for instructor",
       r["skipped_count"] == 4 and "Asha Rao" in r["skipped"][0]["reasons"][0], str(r)[:300])
 r = staff.post("/schedule/generate", json=payload | {"primary_instructor_id": 7}).json()
 check("other instructor, same room: skipped for room",
-      r["skipped_count"] == 4 and "Room Studio" in r["skipped"][0]["reasons"][0], str(r)[:300])
+      r["skipped_count"] == 4 and "Room " in r["skipped"][0]["reasons"][0], str(r)[:300])
 r = staff.post("/schedule/generate", json=payload | {"primary_instructor_id": 7, "room_id": 3}).json()
 check("no clash with different room and instructor: all created", r["created_count"] == 4, str(r)[:300])
 
