@@ -16,3 +16,14 @@ At least five entries. At least one must be a decision later reversed (add a **L
 - **Chose:** Enums as varchar + CHECK constraint
 - **Rejected:** Native Postgres enums
 - **Why:** Easier to change in migrations.
+
+## Decision 4
+- **Chose:** Custom Tailwind components in a dark/orange theme
+- **Rejected:** shadcn/ui
+- **Why:** A reference design with a distinct look (charcoal + burnt orange, heavy uppercase headlines, pill shapes) would have fought shadcn's default styling.
+- **Later reversed:** I first planned shadcn/ui, then dropped it once I picked the visual direction.
+
+## Decision 5
+- **Chose:** Archiving sets `archived_at` (soft archive) and default lists hide archived classes
+- **Rejected:** Deleting classes, or an `is_archived` boolean
+- **Why:** Archiving must not destroy sessions or bookings. A timestamp also records when it happened and restoring is just clearing it.
