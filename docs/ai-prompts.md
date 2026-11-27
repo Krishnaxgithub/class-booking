@@ -24,3 +24,14 @@ Demo users with `@studio.test` emails.
 
 ### What I corrected
 Login returned a 422 because email-validator treats `.test` as a reserved special-use domain. I changed the demo emails to `@pulsestudio.com`, deleted the three seeded users and reseeded. Lesson: validate seed data through the real API validation path early.
+
+## Classes router
+
+### Prompt
+Asked for classes CRUD endpoints, without first checking what already existed in the repo.
+
+### What I got
+A full replacement of `classes.py` that changed update from PUT to PATCH and rewrote the output model, plus a patch that registered the classes router a second time.
+
+### What I corrected
+The repo already had a working classes router and routers for the other goals. I restored the original file from git (`git checkout <commit> -- <file>`), removed the duplicate registration, and decided to audit existing code before changing anything. Lesson: read what is there before generating replacements.

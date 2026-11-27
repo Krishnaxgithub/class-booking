@@ -16,7 +16,6 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(classes.router)
-app.include_router(classes.router)
 app.include_router(sessions.router)
 app.include_router(members.router)
 app.include_router(bookings.router)
