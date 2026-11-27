@@ -35,3 +35,14 @@ A full replacement of `classes.py` that changed update from PUT to PATCH and rew
 
 ### What I corrected
 The repo already had a working classes router and routers for the other goals. I restored the original file from git (`git checkout <commit> -- <file>`), removed the duplicate registration, and decided to audit existing code before changing anything. Lesson: read what is there before generating replacements.
+
+## Verifying the backend
+
+### Prompt
+Asked for help running the existing smoke scripts against my local database.
+
+### What I got
+First, a wrong guess: I assumed the "Room not found" failures came from sequence gaps. Then a fix that mapped hardcoded class id 2 to "Power HIIT".
+
+### What I corrected
+The real cause was hardcoded ids from another database. The Power HIIT mapping was also wrong, because the scripts expect Morning Vinyasa (60 min, capacity 12). The generator test caught it. I mapped ids by name and checked each failing assertion against the data before changing anything.
