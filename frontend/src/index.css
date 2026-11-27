@@ -1,35 +1,22 @@
 @import "tailwindcss";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource-variable/urbanist";
 
 @theme {
-  --font-display: "Anton", Impact, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-volt: #ff5a1f;
-  --color-ink: #0c0c0b;
-  --color-panel: #151513;
-  --color-bone: #f1ece2;
-  --animate-marquee: marquee 30s linear infinite;
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+  --font-display: "Montserrat Variable", sans-serif;
+  --font-sans: "Urbanist Variable", sans-serif;
+  --color-ink: #17181c;
+  --color-surface: #1f2025;
+  --color-card: #26272d;
+  --color-line: #35363d;
+  --color-accent: #e5603a;
+  --color-accent-soft: #f27d58;
+  --color-muted: #a3a4ab;
 }
-
-html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: #0c0c0b;
-  color: #f1ece2;
+  background: var(--color-surface);
+  color: white;
   font-family: var(--font-sans);
-}
-
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 2px #ff5a1f;
-}
-
-/* solid panels with hard borders instead of glass */
-.glass {
-  background: #151513;
-  border: 1px solid rgba(241, 236, 226, 0.14);
 }
