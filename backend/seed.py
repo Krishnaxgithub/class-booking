@@ -20,41 +20,108 @@ USERS = [
     ("dev", "Dev Malhotra", "dev@pulsestudio.com", "Teach123!", Role.instructor),
     ("meera", "Meera Iyer", "meera@pulsestudio.com", "Teach123!", Role.instructor),
 ]
-ROOMS = {"A": "Studio A", "B": "Studio B", "M": "Mat Room"}
+ROOMS = {"A": "Studio A", "B": "Studio B", "M": "Mat Room", "S": "Spin Room"}
 CLASSES = {
     "vinyasa": ("Morning Vinyasa", "Flowing yoga to start the day.", "Yoga", 60, 12),
     "hiit": ("Power HIIT", "High-intensity interval training.", "Fitness", 45, 15),
     "hiphop": ("Hip-Hop Basics", "Foundations of hip-hop choreography.", "Dance", 60, 20),
     "contemp": ("Contemporary Flow", "Expressive contemporary dance.", "Dance", 75, 10),
     "pilates": ("Pilates Core", "Mat pilates for core strength.", "Pilates", 50, 8),
+    "zumba": ("Zumba Party", "Latin-inspired dance fitness.", "Dance", 60, 25),
+    "spin": ("Spin Cycle", "Indoor cycling intervals.", "Fitness", 45, 14),
 }
+# how full a class tends to run, as a share of capacity
+POPULARITY = {"vinyasa": 0.75, "hiit": 0.95, "hiphop": 0.8, "contemp": 0.6,
+              "pilates": 0.7, "zumba": 0.9, "spin": 1.0}
 # (weekday Mon=0, (hour, minute), class, instructor, room, co-instructors, capacity override)
 TEMPLATE = [
-    (0, (7, 0), "vinyasa", "asha", "A", [], None),
-    (0, (18, 30), "hiit", "dev", "M", [], None),
-    (1, (19, 0), "hiphop", "meera", "B", [], None),
-    (2, (7, 0), "vinyasa", "asha", "A", ["meera"], None),
-    (2, (18, 0), "pilates", "meera", "A", [], None),
-    (3, (18, 30), "hiit", "dev", "M", [], None),
-    (4, (19, 0), "contemp", "meera", "B", [], None),
+    (0, (6, 30), "vinyasa", "asha", "A", [], None),
+    (0, (9, 30), "pilates", "meera", "M", [], None),
+    (0, (12, 30), "hiit", "dev", "B", [], None),
+    (0, (18, 0), "spin", "dev", "S", [], None),
+    (0, (19, 0), "hiphop", "meera", "B", [], None),
+    (1, (6, 30), "vinyasa", "asha", "A", [], None),
+    (1, (7, 45), "hiit", "dev", "B", [], None),
+    (1, (12, 15), "pilates", "meera", "M", [], None),
+    (1, (18, 30), "zumba", "meera", "B", [], None),
+    (1, (19, 0), "spin", "dev", "S", [], None),
+    (2, (6, 30), "vinyasa", "asha", "A", ["meera"], None),
+    (2, (9, 30), "contemp", "meera", "B", [], None),
+    (2, (17, 45), "hiit", "dev", "M", [], None),
+    (2, (18, 30), "pilates", "meera", "A", [], None),
+    (2, (19, 15), "zumba", "asha", "B", [], None),
+    (3, (6, 30), "vinyasa", "asha", "A", [], None),
+    (3, (12, 30), "hiit", "dev", "B", [], None),
+    (3, (18, 0), "spin", "dev", "S", [], None),
+    (3, (18, 30), "hiphop", "meera", "B", [], None),
+    (3, (19, 0), "pilates", "asha", "M", [], None),
+    (4, (6, 30), "vinyasa", "asha", "A", [], None),
+    (4, (9, 30), "pilates", "meera", "M", [], None),
+    (4, (17, 30), "hiit", "dev", "B", [], None),
+    (4, (18, 30), "contemp", "meera", "B", [], None),
+    (4, (19, 0), "zumba", "asha", "A", [], None),
+    (5, (8, 30), "vinyasa", "asha", "A", ["dev"], None),
     (5, (10, 0), "hiphop", "dev", "B", [], 16),
-    (5, (11, 30), "vinyasa", "asha", "A", ["dev"], None),
+    (5, (10, 30), "spin", "meera", "S", [], None),
+    (5, (11, 30), "zumba", "asha", "A", [], None),
+    (6, (9, 0), "vinyasa", "asha", "A", [], None),
+    (6, (17, 0), "contemp", "meera", "B", [], None),
 ]
 FIRST = ["Aarav", "Diya", "Kabir", "Isha", "Rohan", "Ananya", "Vikram", "Neha", "Arjun", "Priya",
-         "Sameer", "Tara", "Nikhil", "Riya", "Karan", "Sana", "Yash", "Meghna", "Rahul", "Zoya"]
+         "Sameer", "Tara", "Nikhil", "Riya", "Karan", "Sana", "Yash", "Meghna", "Rahul", "Zoya",
+         "Aditya", "Kavya", "Rajesh", "Pooja", "Siddharth", "Anjali", "Manish", "Shreya", "Varun",
+         "Ishaan", "Naina", "Tanvi", "Harsh", "Divya", "Mohit", "Simran", "Aman", "Lakshmi",
+         "Gaurav", "Ritu"]
 LAST = ["Sharma", "Verma", "Gupta", "Singh", "Mehta", "Kapoor", "Nair", "Reddy", "Joshi", "Bose",
-        "Khan", "Das", "Chopra", "Menon", "Pillai", "Saxena", "Bhatt", "Rao", "Sethi", "Dutta"]
+        "Khan", "Das", "Chopra", "Menon", "Pillai", "Saxena", "Bhatt", "Rao", "Sethi", "Dutta",
+        "Iyer", "Agarwal", "Malhotra", "Banerjee", "Kulkarni", "Desai", "Patel", "Shetty",
+        "Mishra", "Thakur"]
+EMAIL_DOMAINS = ["gmail.com"] * 5 + ["outlook.com", "yahoo.co.in", "icloud.com", "proton.me"]
+MEMBER_COUNT = 60
 NOTES = ["Prefers the back row", "Asked about the 10-class pack",
-         "Referred by another member", "Will arrive a few minutes late"]
+         "Referred by another member", "Will arrive a few minutes late",
+         "Recovering from a knee injury, low impact please", "Paid at the front desk",
+         "Birthday this week"]
 
 
 def local_dt(d, hm):
     return datetime.combine(d, time(*hm), tzinfo=STUDIO_TZ).astimezone(UTC)
 
 
+def member_email(first, last, used):
+    while True:
+        local = rng.choice([f"{first}.{last}", f"{first}{last}", f"{first}{last[0]}",
+                            f"{first}.{last}{rng.randint(1, 99)}"])
+        email = f"{local}@{rng.choice(EMAIL_DOMAINS)}".lower()
+        if email not in used:
+            used.add(email)
+            return email
+
+
+def target_fill(local, ckey, past, days_out, week_origin):
+    """Share of capacity we aim to book for a session."""
+    hour = local.hour
+    tod = 1.1 if hour >= 17 else 0.7 if 11 <= hour < 15 else 0.9
+    base = POPULARITY[ckey] * tod * (0.95 if local.weekday() >= 5 else 1.0)
+    if past:
+        week = (local.date() - week_origin).days // 7
+        trend = 0.78 + 0.03 * week            # attendance grows over time
+        dip = 0.7 if week == 5 else 1.0       # one quiet week
+        return min(1.0, base * trend * dip * rng.uniform(0.8, 1.2))
+    if days_out <= 3:
+        lead = rng.uniform(0.75, 1.35)        # near-term classes oversubscribe
+    elif days_out <= 10:
+        lead = rng.uniform(0.3, 0.8)
+    else:
+        lead = rng.uniform(0.05, 0.35)
+    return base * lead
+
+
 def run(reset):
     now = datetime.now(UTC)
     today = datetime.now(STUDIO_TZ).date()
+    day_start = local_dt(today, (0, 0))
+    mins_today = max(42, int((now - day_start).total_seconds() // 60))
     with SessionLocal() as db:
         if reset:
             db.execute(text("TRUNCATE booking_events, alert_dismissals, bookings, "
@@ -78,14 +145,21 @@ def run(reset):
         db.add_all(list(users.values()) + list(rooms.values()) + list(classes.values()) + [retro])
         db.flush()
         staff_id = users["staff"].id
+        key_of_class = {c.id: k for k, c in classes.items()}
 
         offsets = [-10, -3, 1, 2, 3, 5, 7]   # first 7 members: expiry alerts
+        pairs = rng.sample([(f, l) for f in FIRST for l in LAST], MEMBER_COUNT)
+        used_emails = set()
         members = []
-        for i in range(40):
-            first, last = FIRST[i % 20], LAST[(3 * i + i // 20) % 20]
-            off = offsets[i] if i < len(offsets) else rng.randint(30, 400)
+        for i, (first, last) in enumerate(pairs):
+            if i < len(offsets):
+                off = offsets[i]
+            elif i < 10:
+                off = rng.randint(9, 20)     # close to expiring but outside the 7-day window
+            else:
+                off = rng.randint(30, 400)
             members.append(Member(name=f"{first} {last}",
-                                  email=f"{first}.{last}@members.pulsestudio.com".lower(),
+                                  email=member_email(first, last, used_emails),
                                   membership_expires_on=today + timedelta(days=off)))
         db.add_all(members)
         db.flush()
@@ -96,6 +170,7 @@ def run(reset):
 
         sessions = []
         first_day = today - timedelta(days=56)
+        week_origin = first_day - timedelta(days=first_day.weekday())
         for n in range(56 + 21 + 1):
             d = first_day + timedelta(days=n)
             for wd, hm, ckey, ikey, rkey, cos, cap in TEMPLATE:
@@ -117,19 +192,23 @@ def run(reset):
 
         for s in sessions:
             past = s.starts_at <= now
-            sdate = s.starts_at.astimezone(STUDIO_TZ).date()
+            local = s.starts_at.astimezone(STUDIO_TZ)
+            sdate = local.date()
+            days_out = (s.starts_at - now).total_seconds() / 86400
             pool = [m for m in members if m.membership_expires_on >= sdate]
             rng.shuffle(pool)
-            lo, hi = (0.5, 1.0) if past else (0.4, 1.4)
-            n = min(len(pool), max(2, round(s.capacity * rng.uniform(lo, hi))))
+            fill = target_fill(local, key_of_class[s.class_id], past, days_out, week_origin)
+            n = min(len(pool), max(2 if past else 1, round(s.capacity * fill)))
+            if past:
+                n = min(n, s.capacity)   # past sessions never keep a waitlist
             picks = []
             for m in pool[:n]:
-                if not past and rng.random() < 0.12:
-                    created = now - timedelta(minutes=rng.randint(41, 200))   # "today" bookings
-                elif past:
-                    created = s.starts_at - timedelta(days=rng.uniform(0.3, 5))
+                if past:
+                    created = s.starts_at - timedelta(days=rng.uniform(0.2, 6))
+                elif days_out <= 4 and rng.random() < 0.05:
+                    created = now - timedelta(minutes=rng.randint(41, mins_today))   # made today
                 else:
-                    created = now - timedelta(hours=rng.uniform(6, 120))
+                    created = day_start - timedelta(hours=rng.uniform(1, 120))       # before today
                 picks.append((created, m))
             picks.sort(key=lambda p: p[0])
 
@@ -152,7 +231,7 @@ def run(reset):
                     ev(b, EventType.note, None, None, staff_id, created + timedelta(minutes=1),
                        rng.choice(NOTES))
                 if past and b.status == S.booked:
-                    final = S.attended if rng.random() < 0.85 else S.no_show
+                    final = S.attended if rng.random() < 0.9 else S.no_show
                     ev(b, EventType.status_change, "booked", final.value, s.primary_instructor_id,
                        s.starts_at + timedelta(minutes=rng.randint(5, 20)))
                     b.status = final
@@ -167,7 +246,9 @@ def run(reset):
                 waiting = [b for b in rows if b.status == S.waitlisted]
                 if (waiting and rng.random() < 0.4) or rng.random() < 0.1:
                     victim = rng.choice(booked_rows)
-                    cancel_at = now - timedelta(minutes=20)
+                    floor = waiting[0].created_at if waiting else victim.created_at
+                    cancel_at = min(now - timedelta(minutes=1),
+                                    floor + timedelta(hours=rng.uniform(1, 30)))
                     ev(victim, EventType.status_change, "booked", "cancelled", staff_id, cancel_at)
                     victim.status = S.cancelled
                     if waiting:
