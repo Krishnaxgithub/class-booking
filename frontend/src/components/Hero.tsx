@@ -1,8 +1,7 @@
-import { animate, motion, useMotionValue, useSpring } from "framer-motion";
-import { Activity, ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/auth";
 import ClassDemo from "@/components/ClassDemo";
 
@@ -13,21 +12,12 @@ function Line({ children, delay = 0, outline = false }: { children: ReactNode; d
         className={"block " + (outline ? "text-outline" : "")}
         initial={{ y: "110%" }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.85, delay, ease: [0.2, 0.8, 0.2, 1] }}
+        transition={{ duration: 0.8, delay, ease: [0.2, 0.8, 0.2, 1] }}
       >
         {children}
       </motion.span>
     </span>
   );
-}
-
-function Counter({ to }: { to: number }) {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    const c = animate(0, to, { duration: 2, ease: "easeOut", onUpdate: (v) => setN(Math.round(v)) });
-    return () => c.stop();
-  }, [to]);
-  return <>{n.toLocaleString()}</>;
 }
 
 function Magnetic({ children, onClick }: { children: ReactNode; onClick: () => void }) {
@@ -38,7 +28,7 @@ function Magnetic({ children, onClick }: { children: ReactNode; onClick: () => v
   return (
     <motion.button
       style={{ x: sx, y: sy }}
-      whileTap={{ scale: 0.95 }}
+      whileTap={{ scale: 0.96 }}
       onClick={onClick}
       onMouseMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
@@ -49,7 +39,7 @@ function Magnetic({ children, onClick }: { children: ReactNode; onClick: () => v
         x.set(0);
         y.set(0);
       }}
-      className="group inline-flex items-center gap-2 rounded-full bg-volt px-7 py-4 text-sm font-bold uppercase tracking-wider text-ink shadow-[0_0_40px_rgba(198,255,61,0.35)]"
+      className="group inline-flex items-center gap-2 bg-volt px-7 py-4 text-sm font-bold uppercase tracking-wider text-ink"
     >
       {children}
       <ArrowRight size={18} className="transition group-hover:translate-x-1" />
@@ -59,73 +49,54 @@ function Magnetic({ children, onClick }: { children: ReactNode; onClick: () => v
 
 export default function Hero({ onLogin }: { onLogin: () => void }) {
   const { user } = useAuth();
+  const nav = useNavigate();
   return (
-    <section className="relative min-h-screen overflow-hidden">
-      <div className="grid-bg absolute inset-0" />
-      <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-volt/10 blur-[130px]" />
-      <div className="pointer-events-none absolute -right-40 top-40 h-[520px] w-[520px] rounded-full bg-fuchsia-500/10 blur-[130px]" />
-
-      <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-        <div className="flex items-center gap-2 font-display text-2xl uppercase tracking-wider">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-volt text-ink"><Activity size={20} /></span>
-          Pulse
-        </div>
+    <section className="relative min-h-screen">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+        <span className="font-display text-3xl uppercase tracking-wide">
+          Pulse<span className="text-volt">.</span>
+        </span>
         {user ? (
-          <Link to="/app" className="rounded-full bg-volt px-5 py-2 text-sm font-bold text-ink">Open dashboard</Link>
+          <Link to="/app" className="border border-bone/30 px-5 py-2 text-sm font-semibold hover:border-volt hover:text-volt">
+            Open dashboard
+          </Link>
         ) : (
-          <button onClick={onLogin} className="glass rounded-full px-5 py-2 text-sm font-semibold transition hover:border-volt/60">
-            Staff and instructor sign in
+          <button onClick={onLogin} className="border border-bone/30 px-5 py-2 text-sm font-semibold hover:border-volt hover:text-volt">
+            Sign in
           </button>
         )}
       </nav>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-24 pt-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-24 pt-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-volt/30 bg-volt/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-volt"
-          >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-volt" /> Studio operating system
-          </motion.p>
-
-          <h1 className="font-display text-[clamp(3.4rem,10vw,8.5rem)] uppercase leading-[0.92]">
-            <Line>Book. Sweat.</Line>
-            <Line delay={0.12} outline>Repeat.</Line>
-            <Line delay={0.24}>No paper.</Line>
+          <p className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-bone/50">
+            Class booking for Pulse Studio
+          </p>
+          <h1 className="font-display text-[clamp(3.4rem,9.5vw,8rem)] uppercase leading-[0.93]">
+            <Line>Class full?</Line>
+            <Line delay={0.12} outline>Next name</Line>
+            <Line delay={0.24}>moves up.</Line>
           </h1>
 
           <motion.p
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}
-            className="mt-7 max-w-xl text-lg text-white/60"
+            className="mt-7 max-w-lg text-lg text-bone/65"
           >
-            Schedules, members, waitlists and attendance in one place. Spots can never be overbooked,
-            and the next person on the waitlist is promoted the moment someone cancels.
+            Staff schedule classes and manage members. Instructors mark who showed up.
+            When someone cancels, the waitlist moves on its own.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }}
-            className="mt-9 flex flex-wrap items-center gap-5"
+            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }}
+            className="mt-9 flex flex-wrap items-center gap-6"
           >
-            <Magnetic onClick={user ? () => (window.location.href = "/app") : onLogin}>
-              {user ? "Open dashboard" : "Enter the studio"}
+            <Magnetic onClick={user ? () => nav("/app") : onLogin}>
+              {user ? "Open dashboard" : "Sign in"}
             </Magnetic>
-            <a href="#demo" className="text-sm font-semibold text-white/70 underline-offset-4 hover:text-volt hover:underline">
-              Try the waitlist demo
+            <a href="#demo" className="text-sm font-semibold text-bone/70 underline underline-offset-4 hover:text-volt">
+              Try the waitlist
             </a>
           </motion.div>
-
-          <div className="mt-14 grid max-w-md grid-cols-3 gap-6">
-            {[
-              { v: <Counter to={997} />, l: "Bookings" },
-              { v: <Counter to={100} />, l: "Sessions" },
-              { v: <>0</>, l: "Overbooked" },
-            ].map((s) => (
-              <div key={s.l}>
-                <p className="font-display text-4xl text-volt">{s.v}</p>
-                <p className="text-xs uppercase tracking-widest text-white/40">{s.l}</p>
-              </div>
-            ))}
-          </div>
         </div>
 
         <ClassDemo />

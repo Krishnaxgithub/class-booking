@@ -38,7 +38,7 @@ function Ring({ pct }: { pct: number }) {
     <svg width="56" height="56" viewBox="0 0 56 56" className="-rotate-90">
       <circle cx="28" cy="28" r={r} fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="5" />
       <motion.circle
-        cx="28" cy="28" r={r} fill="none" stroke="#c6ff3d" strokeWidth="5" strokeLinecap="round"
+        cx="28" cy="28" r={r} fill="none" stroke="#ff5a1f" strokeWidth="5" strokeLinecap="round"
         strokeDasharray={c} initial={false}
         animate={{ strokeDashoffset: c * (1 - pct) }} transition={{ duration: 0.6 }}
       />
