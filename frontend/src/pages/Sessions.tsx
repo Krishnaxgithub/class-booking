@@ -217,11 +217,6 @@ export default function Sessions() {
   const isUpcoming = (s: SessionItem) => endsAt(s.starts_at, s.duration_min).getTime() >= now;
   const shown = all
     .filter((s) => (view === "upcoming" ? isUpcoming(s) : !isUpcoming(s)))
-    .sort((a, b) =>
-      view === "upcoming"
-        ? a.starts_at.localeCompare(b.starts_at)
-        : new Date(b.starts_at).getTime() - new Date(a.starts_at).getTime(),
-    )
     .sort((a, b) => {
       const d = new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime();
       return view === "upcoming" ? d : -d;

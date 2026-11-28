@@ -4,8 +4,6 @@ import Layout from "@/components/Layout";
 import Alerts from "@/pages/Alerts";
 import Classes from "@/pages/Classes";
 import Sessions from "@/pages/Sessions";
-import Classes from "@/pages/Classes";
-import Sessions from "@/pages/Sessions";
 import Dashboard from "@/pages/Dashboard";
 import Placeholder from "@/pages/Placeholder";
 
