@@ -5,6 +5,7 @@ import Alerts from "@/pages/Alerts";
 import Classes from "@/pages/Classes";
 import Sessions from "@/pages/Sessions";
 import Bookings from "@/pages/Bookings";
+import Members from "@/pages/Members";
 import Dashboard from "@/pages/Dashboard";
 
 export default function AppHome() {
@@ -16,6 +17,7 @@ export default function AppHome() {
         <Route index element={<Navigate to={staff ? "dashboard" : "sessions"} replace />} />
         {staff && <Route path="dashboard" element={<Dashboard />} />}
         {staff && <Route path="alerts" element={<Alerts />} />}
+        {staff && <Route path="members" element={<Members />} />}
         {staff && <Route path="classes" element={<Classes />} />}
         <Route path="sessions" element={<Sessions />} />
         <Route path="bookings" element={<Bookings />} />

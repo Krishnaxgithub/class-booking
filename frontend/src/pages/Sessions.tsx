@@ -5,6 +5,7 @@ import { api } from "@/api";
 import { useAuth } from "@/auth";
 import Modal from "@/components/Modal";
 import { ErrorBox, Field, btnGhost, btnPrimary, inputCls, selectCls } from "@/components/form";
+import GenerateSchedule from "@/components/GenerateSchedule";
 import { Card, Eyebrow, Heading } from "@/components/ui";
 import type { ClassItem } from "@/pages/Classes";
 import { dayKey, dayLabel, endsAt, timeLabel, toLocalInput } from "@/lib/time";
@@ -184,6 +185,8 @@ export default function Sessions() {
   const [limit, setLimit] = useState(PAGE);
   const [editing, setEditing] = useState<SessionItem | "new" | null>(null);
   const [openCo, setOpenCo] = useState<number | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [csvError, setCsvError] = useState("");
 
   const classes = useQuery({
     queryKey: ["classes", true],
@@ -203,6 +206,23 @@ export default function Sessions() {
     queryFn: () => api<Lookup[]>("/lookups/instructors"),
     enabled: staff,
   });
+
+  async function downloadCsv(id: number) {
+    setCsvError("");
+    try {
+      const base = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+      const res = await fetch(`${base}/sessions/${id}/attendance.csv`, { credentials: "include" });
+      if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? "Export failed");
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `session-${id}-attendance.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setCsvError(err instanceof Error ? err.message : "Export failed");
+    }
+  }
 
   const remove = useMutation({
     mutationFn: (id: number) => api(`/sessions/${id}`, { method: "DELETE" }),
@@ -244,7 +264,10 @@ export default function Sessions() {
           </Heading>
         </div>
         {staff && (
-          <button className={btnPrimary} onClick={() => setEditing("new")}>New session</button>
+          <div className="flex gap-3">
+            <button className={btnGhost} onClick={() => setGenerating(true)}>Generate schedule</button>
+            <button className={btnPrimary} onClick={() => setEditing("new")}>New session</button>
+          </div>
         )}
       </div>
 
@@ -271,6 +294,7 @@ export default function Sessions() {
 
       {sessions.isLoading && <p className="mt-8 text-bone/50">Loading…</p>}
       {sessions.error && <p className="mt-8 text-red-300">{(sessions.error as Error).message}</p>}
+      {csvError && <div className="mt-6"><ErrorBox message={csvError} /></div>}
       {remove.error && <div className="mt-6"><ErrorBox message={(remove.error as Error).message} /></div>}
 
       <div className="mt-8 space-y-10">
@@ -303,6 +327,7 @@ export default function Sessions() {
                       <span className="border border-bone/25 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-bone/70">
                         {s.capacity} spots
                       </span>
+                      <button className={btnGhost} onClick={() => downloadCsv(s.id)}>Export CSV</button>
                       {staff && (
                         <>
                           <button className={btnGhost} onClick={() => setOpenCo(openCo === s.id ? null : s.id)}>
@@ -339,6 +364,11 @@ export default function Sessions() {
           </button>
         )}
       </div>
+
+      {staff && generating && classes.data && rooms.data && instructors.data && (
+        <GenerateSchedule classes={classes.data} rooms={rooms.data} instructors={instructors.data}
+          onClose={() => setGenerating(false)} />
+      )}
 
       {staff && editing && classes.data && rooms.data && instructors.data && (
         <SessionForm

@@ -20,6 +20,7 @@ export default function Layout() {
     ...(staff ? [{ to: "/app/classes", label: "Classes" }] : []),
     { to: "/app/sessions", label: "Sessions" },
     { to: "/app/bookings", label: "Bookings" },
+    ...(staff ? [{ to: "/app/members", label: "Members" }] : []),
     ...(staff ? [{ to: "/app/alerts", label: "Alerts" }] : []),
   ];
 
