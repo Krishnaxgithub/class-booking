@@ -48,9 +48,3 @@ At least five entries. At least one must be a decision later reversed (add a **L
 - **Rejected:** A rounded dark theme with pill buttons and soft cards, which I built over the original by mistake
 - **Why:** Seen running, the rounded theme looked generic. The original is more distinctive, and its landing copy states the real booking rules.
 - **Later reversed:** Yes. I replaced the original frontend, then restored it from git history (`git checkout <commit> -- <files>`) and restyled the dashboard and alerts screens to match.
-
-## Decision 9
-- **Chose:** The original sharp design: near-black background, Anton display font, bone text, a single orange accent, hard borders and square corners
-- **Rejected:** A rounded dark theme with pill buttons and soft cards, which I built over the original by mistake
-- **Why:** Seen running, the rounded theme looked generic. The original is more distinctive, and its landing copy states the real booking rules.
-- **Later reversed:** Yes. I replaced the original frontend, then restored it from git history (`git checkout <commit> -- <files>`) and restyled the dashboard and alerts screens to match.
