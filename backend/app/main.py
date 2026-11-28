@@ -14,6 +14,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.middleware("http")
+async def no_store(request, call_next):
+    """API responses are per-user, so no proxy or CDN may cache them."""
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 app.include_router(auth.router)
 app.include_router(classes.router)
 app.include_router(lookups.router)

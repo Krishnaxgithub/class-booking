@@ -8,12 +8,13 @@ import { dayKey, dayLabel, timeLabel } from "@/lib/time";
 
 type Lookup = { id: number; name: string };
 type Created = { id: number; starts_at: string; class_title?: string };
-type Skipped = { starts_at?: string; date?: string; reason?: string; reasons?: string[]; message?: string };
+type Skipped = { starts_at_local?: string; starts_at?: string; date?: string; reason?: string; reasons?: string[]; message?: string };
 type Result = { created?: Created[]; skipped?: Skipped[]; created_count?: number; skipped_count?: number };
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function skippedWhen(s: Skipped) {
+  if (s.starts_at_local) return s.starts_at_local;
   const v = s.starts_at ?? s.date;
   if (!v) return "";
   return v.length > 10 ? `${dayLabel(dayKey(v))} ${timeLabel(v)}` : dayLabel(v);
