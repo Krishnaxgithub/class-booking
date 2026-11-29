@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/api";
 import { useAuth } from "@/auth";
@@ -195,7 +196,10 @@ export default function Bookings() {
   const [q, setQ] = useState("");
   const [classId, setClassId] = useState("");
   const [sessionId, setSessionId] = useState("");
-  const [status, setStatus] = useState("");
+  const [urlParams] = useSearchParams();
+  const [status, setStatus] = useState(
+    STATUSES.includes(urlParams.get("status") ?? "") ? (urlParams.get("status") as string) : "",
+  );
   const [sort, setSort] = useState("created_at");
   const [order, setOrder] = useState<"asc" | "desc">("desc");
   const [page, setPage] = useState(1);

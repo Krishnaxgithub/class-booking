@@ -43,10 +43,10 @@ export default function Dashboard() {
       </Heading>
 
       <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat value={data.sessions_today} label="Sessions today" />
-        <Stat value={data.bookings_today} label="Bookings made today" />
+        <Stat value={data.sessions_today} label="Sessions today" to="/app/sessions" />
+        <Stat value={data.bookings_today} label="Bookings made today" to="/app/bookings" />
         <Stat value={data.no_shows_this_week} label="No-shows this week" />
-        <Stat value={data.members_waitlisted} label="Members waitlisted" />
+        <Stat value={data.members_waitlisted} label="Members waitlisted" to="/app/bookings?status=waitlisted" />
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-5">

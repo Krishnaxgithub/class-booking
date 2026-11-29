@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`border border-bone/15 bg-panel p-6 ${className}`}>{children}</div>;
@@ -12,15 +13,21 @@ export function Heading({ children }: { children: ReactNode }) {
   return <h1 className="mt-2 font-display text-5xl uppercase leading-none sm:text-6xl">{children}</h1>;
 }
 
-export function Stat({ value, label }: { value: number; label: string }) {
-  return (
-    <Card>
-      <div className="font-display text-7xl leading-none">
-        {value}
-        <span className="text-volt">+</span>
+export function Stat({ value, label, to }: { value: number; label: string; to?: string }) {
+  const body = (
+    <>
+      <div className="font-display text-7xl leading-none">{value}</div>
+      <div className="mt-3 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-bone/50">
+        <span>{label}</span>
+        {to && <span className="text-volt">View →</span>}
       </div>
-      <div className="mt-3 text-xs uppercase tracking-[0.2em] text-bone/50">{label}</div>
-    </Card>
+    </>
+  );
+  if (!to) return <Card>{body}</Card>;
+  return (
+    <Link to={to} className="block border border-bone/15 bg-panel p-6 transition hover:border-volt">
+      {body}
+    </Link>
   );
 }
 
