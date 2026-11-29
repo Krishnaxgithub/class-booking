@@ -48,3 +48,18 @@ At least five entries. At least one must be a decision later reversed (add a **L
 - **Rejected:** A rounded dark theme with pill buttons and soft cards, which I built over the original by mistake
 - **Why:** Seen running, the rounded theme looked generic. The original is more distinctive, and its landing copy states the real booking rules.
 - **Later reversed:** Yes. I replaced the original frontend, then restored it from git history (`git checkout <commit> -- <files>`) and restyled the dashboard and alerts screens to match.
+
+## Decision 10
+- **Chose:** Vercel forwards `/api/*` to the Render API, so the browser only ever talks to one domain.
+- **Rejected:** Calling Render directly from the browser with a cross-site cookie (`SameSite=None; Secure`).
+- **Why:** Browsers increasingly block cross-site cookies, and a blocked cookie means nobody can stay signed in. Proxying keeps the cookie first-party with `SameSite=Lax; Secure`. Cost: the first request after Render sleeps also goes through the proxy, and I did not find a documented proxy timeout, so that first request may fail until the API is awake.
+
+## Decision 11
+- **Chose:** Supabase's shared pooler in session mode (port 5432).
+- **Rejected:** The direct connection and the transaction pooler (port 6543).
+- **Why:** On the free plan the direct connection is IPv6-only and I did not confirm that Render can reach IPv6. Transaction mode drops session-level state. The app's locks are row locks and a transaction-level advisory lock, which would work in either pooler mode, so this was the cautious choice, not a necessity.
+
+## Decision 12
+- **Chose:** `Cache-Control: no-store` on every API response.
+- **Rejected:** Relying on the platform's default caching.
+- **Why:** Vercel can cache responses forwarded from an external origin, and every response here depends on who is signed in.
