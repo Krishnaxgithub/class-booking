@@ -63,3 +63,8 @@ At least five entries. At least one must be a decision later reversed (add a **L
 - **Chose:** `Cache-Control: no-store` on every API response.
 - **Rejected:** Relying on the platform's default caching.
 - **Why:** Vercel can cache responses forwarded from an external origin, and every response here depends on who is signed in.
+
+## Decision 13
+- **Chose:** An optional `mobile` column on members, validated on the server as an Indian mobile number (10 digits starting 6 to 9, optional +91, 91 or 0 prefix) and stored as `+91XXXXXXXXXX`.
+- **Rejected:** A required field, a unique constraint, free text, and international numbers.
+- **Why:** Members in India are reached by phone or WhatsApp, but the brief only requires name, email and expiry, and existing members have no number, so it had to be optional. Normalising keeps search and phone links consistent. It is not unique because families often share a number. Cost: a member with a foreign number would be rejected until the rule is relaxed.
