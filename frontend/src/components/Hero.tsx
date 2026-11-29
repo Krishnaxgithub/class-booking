@@ -57,19 +57,19 @@ export default function Hero({ onLogin }: { onLogin: () => void }) {
           Pulse<span className="text-volt">.</span>
         </span>
         {user ? (
-          <Link to="/app" className="border border-bone/30 px-5 py-2 text-sm font-semibold hover:border-volt hover:text-volt">
+          <Link to="/app" className="border border-bone/50 px-6 py-2.5 text-sm font-semibold uppercase tracking-wider transition hover:border-volt hover:bg-volt hover:text-ink">
             Open dashboard
           </Link>
         ) : (
-          <button onClick={onLogin} className="border border-bone/30 px-5 py-2 text-sm font-semibold hover:border-volt hover:text-volt">
+          <button onClick={onLogin} className="border border-bone/50 px-6 py-2.5 text-sm font-semibold uppercase tracking-wider transition hover:border-volt hover:bg-volt hover:text-ink">
             Sign in
           </button>
         )}
       </nav>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-24 pt-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 pb-24 pt-16 lg:gap-20 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-bone/50">
+          <p className="mb-8 text-sm font-semibold uppercase tracking-[0.2em] text-bone/50">
             Class booking for Pulse Studio
           </p>
           <h1 className="font-display text-[clamp(3.4rem,9.5vw,8rem)] uppercase leading-[0.93]">
@@ -80,7 +80,7 @@ export default function Hero({ onLogin }: { onLogin: () => void }) {
 
           <motion.p
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}
-            className="mt-7 max-w-lg text-lg text-bone/65"
+            className="mt-10 max-w-lg text-lg leading-relaxed text-bone/65"
           >
             Staff schedule classes and manage members. Instructors mark who showed up.
             When someone cancels, the waitlist moves on its own.
@@ -88,7 +88,7 @@ export default function Hero({ onLogin }: { onLogin: () => void }) {
 
           <motion.div
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }}
-            className="mt-9 flex flex-wrap items-center gap-6"
+            className="mt-12 flex flex-wrap items-center gap-6"
           >
             <Magnetic onClick={user ? () => nav("/app") : onLogin}>
               {user ? "Open dashboard" : "Sign in"}

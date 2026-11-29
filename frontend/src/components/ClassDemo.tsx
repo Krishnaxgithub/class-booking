@@ -46,9 +46,9 @@ function Ring({ pct }: { pct: number }) {
   );
 }
 
-function Pill({ phase, waitPos }: { phase: Phase; waitPos: number }) {
+function Pill({ phase, waitPos, full }: { phase: Phase; waitPos: number; full: boolean }) {
   const map = {
-    idle: { t: "Open", c: "bg-white/10 text-white/70" },
+    idle: full ? { t: "Full", c: "bg-red-400/15 text-red-300" } : { t: "Open", c: "bg-white/10 text-white/70" },
     booked: { t: "Booked", c: "bg-emerald-400/20 text-emerald-300" },
     waitlisted: { t: `Waitlisted #${waitPos}`, c: "bg-amber-400/20 text-amber-300" },
     promoted: { t: "Promoted by System", c: "bg-volt text-ink" },
@@ -60,7 +60,7 @@ function Pill({ phase, waitPos }: { phase: Phase; waitPos: number }) {
         initial={{ opacity: 0, y: 6, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -6 }}
-        className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${map.c}`}
+        className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${map.c}`}
       >
         {phase === "promoted" && <Sparkles size={12} />}
         {phase === "booked" && <CheckCircle2 size={12} />}
@@ -105,22 +105,22 @@ function ClassCard({ title, time, coach, capacity, initial, waiting }: Props) {
   return (
     <Tilt>
       <div className="glass rounded-2xl p-5">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <div className="relative grid place-items-center">
             <Ring pct={phase === "promoted" ? 1 : booked / capacity} />
             <span className="absolute text-[11px] font-bold">{phase === "promoted" ? capacity : booked}/{capacity}</span>
           </div>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-[9rem] flex-1">
             <p className="font-display text-xl uppercase tracking-wide">{title}</p>
             <p className="text-sm text-white/50">{time} · {coach}</p>
           </div>
-          <Pill phase={phase} waitPos={waiting + 1} />
+          <Pill phase={phase} waitPos={waiting + 1} full={full} />
         </div>
         {hint && <p className="mt-3 text-xs leading-relaxed text-white/60">{hint}</p>}
         <motion.button
           whileTap={{ scale: 0.97 }}
           onClick={act}
-          className="mt-4 w-full rounded-xl bg-white/10 py-2.5 text-sm font-semibold transition hover:bg-volt hover:text-ink"
+          className={`mt-4 w-full rounded-xl py-2.5 text-sm font-semibold transition hover:bg-volt hover:text-ink ${phase === "idle" && full ? "border border-volt text-volt" : "border border-transparent bg-white/10"}`}
         >
           {label}
         </motion.button>
