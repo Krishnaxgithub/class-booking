@@ -101,6 +101,7 @@ class Member(Base):
     name: Mapped[str] = mapped_column(String(120))
     email: Mapped[str] = mapped_column(String(255), unique=True)
     membership_expires_on: Mapped[date] = mapped_column(Date)
+    mobile: Mapped[str | None] = mapped_column(String(20))
 
 
 class Booking(Base):

@@ -5,9 +5,11 @@ import Modal from "@/components/Modal";
 import { ErrorBox, Field, btnGhost, btnPrimary, inputCls } from "@/components/form";
 import { Card, Eyebrow, Heading } from "@/components/ui";
 
-type Member = { id: number; name: string; email: string; membership_expires_on: string };
+type Member = { id: number; name: string; email: string; mobile: string | null; membership_expires_on: string };
 
 const todayIso = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+
+const formatMobile = (m: string) => m.replace(/^\+91(\d{5})(\d{5})$/, "+91 $1 $2");
 
 function daysLeft(iso: string) {
   const a = new Date(todayIso() + "T00:00:00").getTime();
@@ -20,6 +22,7 @@ function MemberForm({ item, onClose }: { item: Member | null; onClose: () => voi
   const [name, setName] = useState(item?.name ?? "");
   const [email, setEmail] = useState(item?.email ?? "");
   const [expires, setExpires] = useState(item?.membership_expires_on ?? "");
+  const [mobile, setMobile] = useState(item?.mobile ?? "");
 
   const save = useMutation({
     mutationFn: (body: object) =>
@@ -41,7 +44,12 @@ function MemberForm({ item, onClose }: { item: Member | null; onClose: () => voi
         className="space-y-4"
         onSubmit={(e) => {
           e.preventDefault();
-          save.mutate({ name: name.trim(), email: email.trim(), membership_expires_on: expires });
+          save.mutate({
+            name: name.trim(),
+            email: email.trim(),
+            mobile: mobile.trim() || null,
+            membership_expires_on: expires,
+          });
         }}
       >
         <Field label="Name">
@@ -49,6 +57,9 @@ function MemberForm({ item, onClose }: { item: Member | null; onClose: () => voi
         </Field>
         <Field label="Email">
           <input className={inputCls} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </Field>
+        <Field label="Mobile number" hint="Optional. Indian mobile, with or without +91">
+          <input className={inputCls} type="tel" inputMode="tel" placeholder="98765 43210" value={mobile} onChange={(e) => setMobile(e.target.value)} />
         </Field>
         <Field label="Membership expires on" hint="Setting a later date re-arms the expiry alert if it falls within 7 days">
           <input className={inputCls} type="date" value={expires} onChange={(e) => setExpires(e.target.value)} required />
@@ -75,8 +86,10 @@ export default function Members() {
   });
 
   const needle = search.trim().toLowerCase();
+  const digits = needle.replace(/\D/g, "");
   const rows = (data ?? []).filter(
-    (m) => !needle || m.name.toLowerCase().includes(needle) || m.email.toLowerCase().includes(needle),
+    (m) => !needle || m.name.toLowerCase().includes(needle) || m.email.toLowerCase().includes(needle) ||
+      (digits.length > 0 && (m.mobile ?? "").includes(digits)),
   );
 
   return (
@@ -91,7 +104,7 @@ export default function Members() {
         <button className={btnPrimary} onClick={() => setEditing("new")}>New member</button>
       </div>
 
-      <input className={inputCls + " mt-8 max-w-md"} placeholder="Filter by name or email"
+      <input className={inputCls + " mt-8 max-w-md"} placeholder="Filter by name, email or mobile"
         value={search} onChange={(e) => setSearch(e.target.value)} />
       {isLoading && <p className="mt-8 text-bone/50">Loading…</p>}
       {error && <p className="mt-8 text-red-300">{(error as Error).message}</p>}
@@ -107,7 +120,10 @@ export default function Members() {
             <Card key={m.id} className="flex flex-wrap items-center justify-between gap-4 !p-5">
               <div>
                 <div className="font-semibold">{m.name}</div>
-                <div className="text-sm text-bone/50">{m.email}</div>
+                <div className="text-sm text-bone/50">
+                  {m.email}
+                  {m.mobile ? ` · ${formatMobile(m.mobile)}` : ""}
+                </div>
               </div>
               <div className="flex flex-wrap items-center gap-4">
                 <span className={`border px-3 py-1 text-xs font-semibold uppercase tracking-wider ${tone}`}>

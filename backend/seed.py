@@ -160,6 +160,7 @@ def run(reset):
                 off = rng.randint(30, 400)
             members.append(Member(name=f"{first} {last}",
                                   email=member_email(first, last, used_emails),
+                                  mobile=f"+9198765{i:05d}" if i % 12 != 11 else None,
                                   membership_expires_on=today + timedelta(days=off)))
         db.add_all(members)
         db.flush()

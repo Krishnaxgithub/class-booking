@@ -18,7 +18,7 @@ export async function api<T = any>(path: string, options: RequestInit = {}): Pro
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const d = data?.detail;
-    const msg = typeof d === "string" ? d : Array.isArray(d) ? d.map((e: any) => e.msg).join("; ") : "Request failed";
+    const msg = typeof d === "string" ? d : Array.isArray(d) ? d.map((e: any) => String(e.msg).replace(/^Value error, /, "")).join("; ") : "Request failed";
     throw new ApiError(res.status, msg);
   }
   return data as T;
