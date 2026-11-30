@@ -51,7 +51,7 @@ export default function Layout() {
             ))}
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-3">
-            <span title={String(user?.name ?? "")} className="hidden text-xs uppercase tracking-[0.2em] text-bone/50 lg:block">{user?.role}</span>
+            <span title={String(user?.name ?? "")} className="hidden text-xs uppercase tracking-[0.2em] text-bone/50 lg:block">{user?.role === "staff" ? "STUDIO ADMIN" : user?.role === "instructor" ? "INSTRUCTOR" : user?.role}</span>
             <ThemeToggle />
             <button
               onClick={() => logout().then(() => nav("/"))}
