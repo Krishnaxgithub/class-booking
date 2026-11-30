@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Features from "@/components/Features";
+import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import LoginPanel from "@/components/LoginPanel";
 
@@ -20,9 +21,7 @@ export default function Landing() {
       </div>
 
       <Features />
-      <footer className="border-t border-bone/15 py-10 text-center text-sm text-bone/40">
-        Pulse Studio
-      </footer>
+      <Footer onLogin={() => setOpen(true)} />
       <LoginPanel open={open} onClose={() => setOpen(false)} />
     </div>
   );
