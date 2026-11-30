@@ -116,6 +116,8 @@ def mark_attendance(db: Session, booking_id: int, new: BookingStatus, actor_id: 
         raise HTTPException(404, "Booking not found")
     s = _lock_session(db, first.session_id)
     db.refresh(first)
+    if new not in (S.attended, S.no_show):
+        raise HTTPException(422, "Attendance must be marked as attended or no_show")
     if not has_started(s.starts_at):
         raise HTTPException(409, "Attendance can only be marked after the session has started")
     change_status(db, first, new, actor_id)
