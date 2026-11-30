@@ -5,7 +5,7 @@ export const inputCls =
 export const selectCls =
   "w-full border border-bone/20 bg-panel px-4 py-3 text-sm outline-none focus:border-volt";
 export const btnPrimary =
-  "bg-volt px-5 py-3 text-sm font-bold uppercase tracking-wider text-ink disabled:opacity-60";
+  "bg-volt px-5 py-3 text-sm font-bold uppercase tracking-wider text-onvolt disabled:opacity-60";
 export const btnGhost =
   "border border-bone/30 px-4 py-2 text-sm font-semibold hover:border-volt hover:text-volt disabled:opacity-50";
 

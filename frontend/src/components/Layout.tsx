@@ -1,3 +1,4 @@
+import ThemeToggle from "./ThemeToggle";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/api";
@@ -44,7 +45,7 @@ export default function Layout() {
               >
                 {l.label}
                 {l.to === "/app/alerts" && !!data?.count && (
-                  <span className="bg-volt px-1.5 py-0.5 text-xs font-bold text-ink">{data.count}</span>
+                  <span className="bg-volt px-1.5 py-0.5 text-xs font-bold text-onvolt">{data.count}</span>
                 )}
               </NavLink>
             ))}
@@ -53,6 +54,7 @@ export default function Layout() {
             <span className="hidden text-xs uppercase tracking-[0.2em] text-bone/50 sm:block">
               {user?.name} · {user?.role}
             </span>
+            <ThemeToggle />
             <button
               onClick={() => logout().then(() => nav("/"))}
               className="border border-bone/30 px-4 py-2 text-sm font-semibold hover:border-volt hover:text-volt"

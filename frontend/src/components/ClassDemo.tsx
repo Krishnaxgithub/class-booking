@@ -36,7 +36,7 @@ function Ring({ pct }: { pct: number }) {
   const c = 2 * Math.PI * r;
   return (
     <svg width="56" height="56" viewBox="0 0 56 56" className="-rotate-90">
-      <circle cx="28" cy="28" r={r} fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="5" />
+      <circle cx="28" cy="28" r={r} fill="none" stroke="rgba(128,128,128,.25)" strokeWidth="5" />
       <motion.circle
         cx="28" cy="28" r={r} fill="none" stroke="#ff5a1f" strokeWidth="5" strokeLinecap="round"
         strokeDasharray={c} initial={false}
@@ -48,10 +48,10 @@ function Ring({ pct }: { pct: number }) {
 
 function Pill({ phase, waitPos, full }: { phase: Phase; waitPos: number; full: boolean }) {
   const map = {
-    idle: full ? { t: "Full", c: "bg-red-400/15 text-red-300" } : { t: "Open", c: "bg-white/10 text-white/70" },
+    idle: full ? { t: "Full", c: "bg-red-400/15 text-red-300" } : { t: "Open", c: "bg-bone/10 text-bone/70" },
     booked: { t: "Booked", c: "bg-emerald-400/20 text-emerald-300" },
     waitlisted: { t: `Waitlisted #${waitPos}`, c: "bg-amber-400/20 text-amber-300" },
-    promoted: { t: "Promoted by System", c: "bg-volt text-ink" },
+    promoted: { t: "Promoted by System", c: "bg-volt text-onvolt" },
   }[phase];
   return (
     <AnimatePresence mode="wait">
@@ -112,15 +112,15 @@ function ClassCard({ title, time, coach, capacity, initial, waiting }: Props) {
           </div>
           <div className="min-w-[9rem] flex-1">
             <p className="font-display text-xl uppercase tracking-wide">{title}</p>
-            <p className="text-sm text-white/50">{time} · {coach}</p>
+            <p className="text-sm text-bone/50">{time} · {coach}</p>
           </div>
           <Pill phase={phase} waitPos={waiting + 1} full={full} />
         </div>
-        {hint && <p className="mt-3 text-xs leading-relaxed text-white/60">{hint}</p>}
+        {hint && <p className="mt-3 text-xs leading-relaxed text-bone/60">{hint}</p>}
         <motion.button
           whileTap={{ scale: 0.97 }}
           onClick={act}
-          className={`mt-4 w-full rounded-xl py-2.5 text-sm font-semibold transition hover:bg-volt hover:text-ink ${phase === "idle" && full ? "border border-volt text-volt" : "border border-transparent bg-white/10"}`}
+          className={`mt-4 w-full rounded-xl py-2.5 text-sm font-semibold transition hover:bg-volt hover:text-onvolt ${phase === "idle" && full ? "border border-volt text-volt" : "border border-transparent bg-bone/10"}`}
         >
           {label}
         </motion.button>

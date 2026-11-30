@@ -1,3 +1,4 @@
+import ThemeToggle from "./ThemeToggle";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
@@ -39,7 +40,7 @@ function Magnetic({ children, onClick }: { children: ReactNode; onClick: () => v
         x.set(0);
         y.set(0);
       }}
-      className="group inline-flex items-center gap-2 bg-volt px-7 py-4 text-sm font-bold uppercase tracking-wider text-ink"
+      className="group inline-flex items-center gap-2 bg-volt px-7 py-4 text-sm font-bold uppercase tracking-wider text-onvolt"
     >
       {children}
       <ArrowRight size={18} className="transition group-hover:translate-x-1" />
@@ -56,15 +57,18 @@ export default function Hero({ onLogin }: { onLogin: () => void }) {
         <span className="font-display text-3xl uppercase tracking-wide">
           Pulse<span className="text-volt">.</span>
         </span>
+        <div className="flex items-center gap-3">
+        <ThemeToggle />
         {user ? (
-          <Link to="/app" className="border border-bone/50 px-6 py-2.5 text-sm font-semibold uppercase tracking-wider transition hover:border-volt hover:bg-volt hover:text-ink">
+          <Link to="/app" className="border border-bone/50 px-6 py-2.5 text-sm font-semibold uppercase tracking-wider transition hover:border-volt hover:bg-volt hover:text-onvolt">
             Open dashboard
           </Link>
         ) : (
-          <button onClick={onLogin} className="border border-bone/50 px-6 py-2.5 text-sm font-semibold uppercase tracking-wider transition hover:border-volt hover:bg-volt hover:text-ink">
+          <button onClick={onLogin} className="border border-bone/50 px-6 py-2.5 text-sm font-semibold uppercase tracking-wider transition hover:border-volt hover:bg-volt hover:text-onvolt">
             Sign in
           </button>
         )}
+      </div>
       </nav>
 
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 pb-24 pt-16 lg:gap-20 lg:grid-cols-[1.1fr_0.9fr]">

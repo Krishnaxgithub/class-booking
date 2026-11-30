@@ -276,7 +276,7 @@ export default function Sessions() {
           {(["upcoming", "past"] as const).map((v) => (
             <button key={v} onClick={() => { setView(v); setLimit(PAGE); }}
               className={`px-4 py-2 text-sm font-semibold uppercase tracking-wider ${
-                view === v ? "bg-volt text-ink" : "text-bone/60 hover:text-bone"
+                view === v ? "bg-volt text-onvolt" : "text-bone/60 hover:text-bone"
               }`}>
               {v}
             </button>

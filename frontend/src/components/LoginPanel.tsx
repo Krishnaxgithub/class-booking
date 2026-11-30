@@ -58,11 +58,11 @@ export default function LoginPanel({ open, onClose }: { open: boolean; onClose: 
                   type="button"
                   onClick={() => { setEmail(r.email); setPassword(r.pw); setError(""); }}
                   className={`border p-4 text-left transition ${
-                    email === r.email ? "border-volt bg-volt text-ink" : "border-bone/20 hover:border-bone/50"
+                    email === r.email ? "border-volt bg-volt text-onvolt" : "border-bone/20 hover:border-bone/50"
                   }`}
                 >
                   <span className="block font-display text-2xl uppercase">{r.label}</span>
-                  <span className={`mt-1 block text-xs ${email === r.email ? "text-ink/70" : "text-bone/50"}`}>{r.hint}</span>
+                  <span className={`mt-1 block text-xs ${email === r.email ? "text-onvolt/70" : "text-bone/50"}`}>{r.hint}</span>
                 </button>
               ))}
             </div>
@@ -79,7 +79,7 @@ export default function LoginPanel({ open, onClose }: { open: boolean; onClose: 
               {error && <p className="border border-red-400/40 px-3 py-2 text-sm text-red-300">{error}</p>}
               <button
                 disabled={busy}
-                className="w-full bg-volt py-3 text-sm font-bold uppercase tracking-wider text-ink disabled:opacity-60"
+                className="w-full bg-volt py-3 text-sm font-bold uppercase tracking-wider text-onvolt disabled:opacity-60"
               >
                 {busy ? "Signing in…" : "Sign in"}
               </button>

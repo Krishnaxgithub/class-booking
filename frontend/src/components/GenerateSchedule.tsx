@@ -159,7 +159,7 @@ export default function GenerateSchedule({
             {DAYS.map((d, i) => (
               <button type="button" key={d} onClick={() => toggleDay(i)}
                 className={`border px-3 py-2 text-sm font-semibold ${
-                  weekdays.includes(i) ? "border-volt bg-volt text-ink" : "border-bone/25 text-bone/60"
+                  weekdays.includes(i) ? "border-volt bg-volt text-onvolt" : "border-bone/25 text-bone/60"
                 }`}>
                 {d}
               </button>
