@@ -120,7 +120,7 @@ function ClassCard({ title, time, coach, capacity, initial, waiting }: Props) {
         <motion.button
           whileTap={{ scale: 0.97 }}
           onClick={act}
-          className={`mt-4 w-full rounded-xl py-2.5 text-sm font-semibold transition hover:bg-volt hover:text-onvolt ${phase === "idle" && full ? "border border-volt text-volt" : "border border-transparent bg-bone/10"}`}
+          className={`mt-4 w-full rounded-xl py-2.5 text-sm font-semibold transition hover:bg-volt hover:text-onvolt ${phase === "idle" && full ? "border border-volt text-volt" : phase === "idle" ? "border border-transparent bg-bone text-ink" : "border border-transparent bg-bone/10"}`}
         >
           {label}
         </motion.button>

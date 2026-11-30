@@ -33,7 +33,7 @@
   --color-muted: var(--c-muted);
   --color-surface: var(--c-ink);
   --color-onvolt: #0c0c0b;
-  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee: marquee 90s linear infinite;
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }

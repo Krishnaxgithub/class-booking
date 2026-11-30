@@ -13,9 +13,9 @@ export default function Landing() {
       <Hero onLogin={() => setOpen(true)} />
 
       <div className="overflow-hidden border-y border-ink bg-volt py-4 text-onvolt">
-        <div className="flex w-max animate-marquee gap-8 font-display text-3xl uppercase">
-          {[...WORDS, ...WORDS].map((w, i) => (
-            <span key={i} className="flex items-center gap-8">{w}<span>/</span></span>
+        <div className="flex w-max animate-marquee font-display text-3xl uppercase">
+          {[...WORDS, ...WORDS, ...WORDS, ...WORDS, ...WORDS, ...WORDS].map((w, i) => (
+            <span key={i} className="flex items-center gap-8 pr-8">{w}<span>/</span></span>
           ))}
         </div>
       </div>
