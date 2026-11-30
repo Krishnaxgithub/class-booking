@@ -46,3 +46,14 @@ First, a wrong guess: I assumed the "Room not found" failures came from sequence
 
 ### What I corrected
 The real cause was hardcoded ids from another database. The Power HIIT mapping was also wrong, because the scripts expect Morning Vinyasa (60 min, capacity 12). The generator test caught it. I mapped ids by name and checked each failing assertion against the data before changing anything.
+
+## Auth and seed data
+
+### Prompt
+Asked for a seed script with a staff user and two instructors, plus curl tests for login.
+
+### What I got
+Demo users with `@studio.test` emails.
+
+### What I corrected
+Login returned a 422 because email-validator treats `.test` as a reserved special-use domain. I changed the demo emails to `@pulsestudio.com`, deleted the three seeded users and reseeded. Lesson: validate seed data through the real API validation path early.
