@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Phone } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/api";
 import Modal from "@/components/Modal";
@@ -59,7 +60,7 @@ function MemberForm({ item, onClose }: { item: Member | null; onClose: () => voi
           <input className={inputCls} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </Field>
         <Field label="Mobile number" hint="Optional. Indian mobile, with or without +91">
-          <input className={inputCls} type="tel" inputMode="tel" placeholder="98765 43210" value={mobile} onChange={(e) => setMobile(e.target.value)} />
+          <input className={inputCls} type="tel" inputMode="tel" placeholder="e.g. 98765 43210" value={mobile} onChange={(e) => setMobile(e.target.value)} />
         </Field>
         <Field label="Membership expires on" hint="Setting a later date re-arms the expiry alert if it falls within 7 days">
           <input className={inputCls} type="date" value={expires} onChange={(e) => setExpires(e.target.value)} required />
@@ -86,7 +87,9 @@ export default function Members() {
   });
 
   const needle = search.trim().toLowerCase();
-  const digits = needle.replace(/\D/g, "");
+  const digits = /^[\d\s+\-()]+$/.test(needle)
+    ? needle.replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10}$)/, "")
+    : "";
   const rows = (data ?? []).filter(
     (m) => !needle || m.name.toLowerCase().includes(needle) || m.email.toLowerCase().includes(needle) ||
       (digits.length > 0 && (m.mobile ?? "").includes(digits)),
@@ -120,10 +123,18 @@ export default function Members() {
             <Card key={m.id} className="flex flex-wrap items-center justify-between gap-4 !p-5">
               <div>
                 <div className="font-semibold">{m.name}</div>
-                <div className="text-sm text-bone/50">
-                  {m.email}
-                  {m.mobile ? ` · ${formatMobile(m.mobile)}` : ""}
-                </div>
+                <div className="text-sm text-bone/50">{m.email}</div>
+                {m.mobile ? (
+                  <a
+                    href={`tel:${m.mobile}`}
+                    className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-bone hover:text-volt"
+                  >
+                    <Phone size={14} className="text-volt" />
+                    {formatMobile(m.mobile)}
+                  </a>
+                ) : (
+                  <div className="mt-1 text-xs text-bone/30">No mobile number</div>
+                )}
               </div>
               <div className="flex flex-wrap items-center gap-4">
                 <span className={`border px-3 py-1 text-xs font-semibold uppercase tracking-wider ${tone}`}>
