@@ -32,13 +32,13 @@ export default function Layout() {
           <Link to="/" className="font-display text-3xl uppercase leading-none">
             PULSE<span className="text-volt">.</span>
           </Link>
-          <nav className="flex flex-wrap gap-1">
+          <nav className="flex flex-wrap gap-0.5">
             {links.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 className={({ isActive }) =>
-                  `flex items-center gap-2 border-b-2 px-3 py-2 text-sm font-semibold uppercase tracking-wider ${
+                  `flex items-center gap-2 border-b-2 px-2.5 py-2 text-sm font-semibold uppercase tracking-wider ${
                     isActive ? "border-volt text-bone" : "border-transparent text-bone/50 hover:text-bone"
                   }`
                 }
@@ -50,10 +50,8 @@ export default function Layout() {
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-4">
-            <span className="hidden text-xs uppercase tracking-[0.2em] text-bone/50 sm:block">
-              {user?.name} · {user?.role}
-            </span>
+          <div className="ml-auto flex shrink-0 items-center gap-3">
+            <span title={String(user?.name ?? "")} className="hidden text-xs uppercase tracking-[0.2em] text-bone/50 lg:block">{user?.role}</span>
             <ThemeToggle />
             <button
               onClick={() => logout().then(() => nav("/"))}
