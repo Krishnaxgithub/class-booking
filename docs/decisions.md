@@ -68,3 +68,18 @@ At least five entries. At least one must be a decision later reversed (add a **L
 - **Chose:** An optional `mobile` column on members, validated on the server as an Indian mobile number (10 digits starting 6 to 9, optional +91, 91 or 0 prefix) and stored as `+91XXXXXXXXXX`.
 - **Rejected:** A required field, a unique constraint, free text, and international numbers.
 - **Why:** Members in India are reached by phone or WhatsApp, but the brief only requires name, email and expiry, and existing members have no number, so it had to be optional. Normalising keeps search and phone links consistent. It is not unique because families often share a number. Cost: a member with a foreign number would be rejected until the rule is relaxed.
+
+## Decision 14
+- **Chose:** Lock the session row (`SELECT ... FOR UPDATE`) inside every booking, cancel and attendance call, then count booked seats and decide booked or waitlisted.
+- **Rejected:** Counting seats and inserting without a lock, a stored "booked count" column on the session, and raising the transaction isolation level for the whole app.
+- **Why:** Two requests for the last spot must not both succeed, and a capacity rule needs a count across rows, which a column constraint cannot express. Locking one session row makes requests for the same session queue while other sessions are unaffected. A stored counter could drift, so nothing stores one: the count is taken fresh under the lock. Verified by `smoke_booking`: six simultaneous requests for one spot gave one booked and five waitlisted.
+
+## Decision 15
+- **Chose:** Cancelling a booked booking promotes the oldest waitlisted one (lowest id) in the same database transaction, and writes both history rows there.
+- **Rejected:** A background job or a separate follow-up request to do the promotion.
+- **Why:** If the cancel committed and the promotion failed or was delayed, a freed spot would sit empty, which is the exact problem in the brief. One transaction means the cancel, the promotion and both history rows succeed or fail together. Cost: the cancel request does slightly more work.
+
+## Decision 16
+- **Chose:** A partial unique index `uq_active_booking` on (member_id, session_id) where status is `booked` or `waitlisted`.
+- **Rejected:** A plain unique constraint on (member_id, session_id), and an application-only duplicate check.
+- **Why:** A plain unique constraint would stop a member re-booking after cancelling. An application-only check can be beaten by two simultaneous requests. The partial index blocks a second live booking at the database level and still allows a new booking after a cancellation.
