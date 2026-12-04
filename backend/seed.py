@@ -172,7 +172,7 @@ def run(reset):
         sessions = []
         first_day = today - timedelta(days=56)
         week_origin = first_day - timedelta(days=first_day.weekday())
-        for n in range(56 + 21 + 1):
+        for n in range(56 + 45 + 1):
             d = first_day + timedelta(days=n)
             for wd, hm, ckey, ikey, rkey, cos, cap in TEMPLATE:
                 if d.weekday() != wd:
