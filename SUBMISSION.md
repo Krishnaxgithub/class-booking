@@ -10,7 +10,7 @@
 - **The API sleeps when idle.** It runs on Render's free tier, which sleeps after about 15 minutes. The first request afterwards can take around a minute. If the first load hangs, open https://class-booking-pm38.onrender.com/health, wait for `{"ok":true}`, then reload the app.
 - **Sign in with the button on the home page.** The sign-in drawer pre-fills the demo logins on purpose, so you can click straight through. All data is fake.
 - **The two sign-in tiles:** "Admin" is the staff role and sees everything. "Instructor" signs in as Asha Rao and sees only her sessions and their bookings. Dev and Meera are also instructors, so you can check that each one sees different sessions.
-- **The data is seeded demo data.** Its dates are relative to the day it was seeded. Last reseeded on: 1 Dec 2026.
+- **The data is seeded demo data.** Its dates are relative to the day it was seeded. Last reseeded on: 4 Dec 2026.
 - **Pages can feel slow.** The API runs in Oregon and the database in Sydney, so each query crosses the Pacific. This is a known limitation, described in `docs/architecture.md`.
 - **The three class cards on the landing page are a browser-only demo.** They make no API calls.
 - **Mobile numbers are optional** on members and are validated as Indian mobiles.

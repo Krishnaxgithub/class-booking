@@ -132,7 +132,7 @@ Many-to-many:
 
 ## 5. What breaks first at 100 times the data
 
-Today: 345 sessions, 60 members, about 3,000 bookings and 5,700 history rows. At 100 times that is about 34,500 sessions, 6,000 members and 300,000 bookings.
+Today: 450 sessions, 60 members, about 3,250 bookings and 6,000 history rows. At 100 times that is about 45,000 sessions, 6,000 members and 325,000 bookings.
 
 1. **`GET /sessions` and `GET /members` return everything.** The Sessions page splits upcoming and past, and groups by day, in the browser, and the booking form loads every member. These need server-side date filters and pagination first.
 2. **Missing indexes.** Postgres does not index foreign keys automatically. There is none on `bookings.created_at` (the default sort of the Bookings list), `bookings.member_id`, `sessions.class_id`, `sessions.room_id`, `sessions.primary_instructor_id` or `session_instructors.instructor_id`. The partial index on (member_id, session_id) only covers live bookings.
